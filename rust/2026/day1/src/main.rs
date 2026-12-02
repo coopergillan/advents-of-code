@@ -32,11 +32,14 @@ impl TopLevelStructOneIntPerLine {
         Self::new(processed_content)
     }
 
-    fn solve_part1(mut self) -> usize {
+    fn solve_part1(&self) -> usize {
         let mut running_values = HashMap::<usize, usize>::new();
 
+        // Copy the input data so that it can be used in parts one and two
+        let mut input_data_copy = self.input_data.clone();
+
         // Iterate through each value in the list
-        while let Some(input_value) = self.input_data.pop() {
+        while let Some(input_value) = input_data_copy.pop() {
             let myval = running_values.entry(input_value).or_default();
 
             *myval += 1;
@@ -47,10 +50,8 @@ impl TopLevelStructOneIntPerLine {
         // Unpack the top value tracking to a vector of key/value tuple pairs
         let mut top_values: Vec<_> = running_values.iter().collect();
 
-        // Sort the top values by value but include the **keys** since that's how to derive the answer
-        top_values.sort_by(|input_number, count_of_occurrences| {
-            count_of_occurrences.1.cmp(input_number.1)
-        });
+        // Sort the top values by value descending, meaning the highest values are first
+        top_values.sort_by(|entry_a, entry_b| entry_b.1.cmp(entry_a.1));
 
         // Compute the product of the three input numbers with the highest counts
         let mut answer = 1;
@@ -60,11 +61,14 @@ impl TopLevelStructOneIntPerLine {
         answer
     }
 
-    fn solve_part2(mut self) -> usize {
+    fn solve_part2(&self) -> usize {
         let mut running_values = HashMap::<usize, usize>::new();
 
+        // Copy the input data so that it can be used in parts one and two
+        let mut input_data_copy = self.input_data.clone();
+
         // Iterate through each value in the list
-        while let Some(input_value) = self.input_data.pop() {
+        while let Some(input_value) = input_data_copy.pop() {
             let myval = running_values.entry(input_value).or_default();
 
             *myval += 1;
@@ -75,10 +79,8 @@ impl TopLevelStructOneIntPerLine {
         // Unpack the top value tracking to a vector of key/value tuple pairs
         let mut top_values: Vec<_> = running_values.iter().collect();
 
-        // Sort the top values by value but include the **keys** since that's how to derive the answer
-        top_values.sort_by(|input_number, count_of_occurrences| {
-            input_number.1.cmp(count_of_occurrences.1)
-        });
+        // Sort the top values by value ascending, meaning the lowest values are first
+        top_values.sort_by(|entry_a, entry_b| entry_a.1.cmp(entry_b.1));
 
         // Compute the product of the three input numbers with the highest counts
         let mut answer = 1;
@@ -90,12 +92,10 @@ impl TopLevelStructOneIntPerLine {
 }
 
 fn main() {
-    println!("Hello world");
     let input_file = "input.txt";
-
     let top_level = TopLevelStructOneIntPerLine::from_file(input_file);
 
-    //println!("Part 1 answer: {}", top_level.solve_part1());
+    println!("Part 1 answer: {}", top_level.solve_part1());
     println!("Part 2 answer: {}", top_level.solve_part2());
 }
 
